@@ -1,0 +1,56 @@
+[
+    {
+        "name": "Chole Bhature",
+        "image": "menu_images/chole_bhature.jpg",
+        "description": "Spicy chickpea curry served with fluffy fried bread.",
+        "price": 150.00,
+        "rate": 4.7,
+        "reviews": 220,
+        "stock": 30
+    },
+    {
+        "name": "Aloo Paratha",
+        "image": "menu_images/aloo_paratha.jpg",
+        "description": "Stuffed wheat flatbread with spiced potato filling.",
+        "price": 80.00,
+        "rate": 4.6,
+        "reviews": 200,
+        "stock": 35
+    },
+    {
+        "name": "Dhokla",
+        "image": "menu_images/dhokla.jpg",
+        "description": "Steamed spongy chickpea flour cake with chutney.",
+        "price": 70.00,
+        "rate": 4.7,
+        "reviews": 160,
+        "stock": 25
+    },
+    {
+        "name": "Paneer Tikka",
+        "image": "menu_images/paneer_tikka.jpg",
+        "description": "Marinated paneer cubes grilled to perfection.",
+        "price": 250.00,
+        "rate": 4.8,
+        "reviews": 140,
+        "stock": 20
+    },
+    {
+        "name": "Pongal",
+        "image": "menu_images/pongal.jpg",
+        "description": "Creamy rice and lentil dish from South India.",
+        "price": 100.00,
+        "rate": 4.4,
+        "reviews": 120,
+        "stock": 25
+    },
+    {
+        "name": "Bhindi Masala",
+        "image": "menu_images/bhindi_masala.jpg",
+        "description": "Stir-fried okra with spices.",
+        "price": 180.00,
+        "rate": 4.5,
+        "reviews": 110,
+        "stock": 20
+    }
+]

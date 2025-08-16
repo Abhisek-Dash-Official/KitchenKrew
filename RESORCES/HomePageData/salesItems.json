@@ -1,0 +1,56 @@
+[
+    {
+        "name": "Poha",
+        "image": "menu_images/poha.jpg",
+        "description": "Flattened rice cooked with spices and peanuts.",
+        "price": 60.00,
+        "rate": 4.6,
+        "reviews": 210,
+        "stock": 35
+    },
+    {
+        "name": "Upma",
+        "image": "menu_images/upma.jpg",
+        "description": "Savory semolina porridge with vegetables.",
+        "price": 70.00,
+        "rate": 4.4,
+        "reviews": 140,
+        "stock": 30
+    },
+    {
+        "name": "Pav Bhaji",
+        "image": "menu_images/pav_bhaji.jpg",
+        "description": "Spicy mashed vegetable curry with soft bread rolls.",
+        "price": 120.00,
+        "rate": 4.7,
+        "reviews": 180,
+        "stock": 25
+    },
+    {
+        "name": "Litti Chokha",
+        "image": "menu_images/litti_chokha.jpg",
+        "description": "Baked wheat balls stuffed with sattu and served with roasted vegetables.",
+        "price": 180.00,
+        "rate": 4.6,
+        "reviews": 140,
+        "stock": 22
+    },
+    {
+        "name": "Kadhi Pakora",
+        "image": "menu_images/kadhi_pakora.jpg",
+        "description": "Yogurt-based curry with gram flour dumplings.",
+        "price": 160.00,
+        "rate": 4.5,
+        "reviews": 110,
+        "stock": 18
+    },
+    {
+        "name": "Pav Bhaji",
+        "image": "menu_images/pav_bhaji.jpg",
+        "description": "Spiced vegetable mash served with buttered buns.",
+        "price": 160.00,
+        "rate": 4.4,
+        "reviews": 120,
+        "stock": 10
+    }
+]

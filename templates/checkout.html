@@ -1,0 +1,478 @@
+{% extends "index.html" %} {% load static %} {% block content %}
+<!-- Checkout Hero Section -->
+<section class="gradient-bg text-white py-16 px-4">
+  <div class="container mx-auto text-center">
+    <h1 class="text-5xl font-bold mb-6">Checkout</h1>
+    <p class="text-xl mb-8 max-w-3xl mx-auto opacity-90">
+      Review your order and complete your purchase
+    </p>
+    <div class="w-32 h-1 bg-yellow-400 mx-auto rounded-full"></div>
+  </div>
+</section>
+
+<!-- Checkout Content -->
+<section class="py-16 px-4 bg-gray-50">
+  <div class="container mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Cart Items Section -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-3xl shadow-xl p-8 mb-8">
+          <h2 class="text-3xl font-bold text-gray-800 mb-6">
+            <i class="fas fa-shopping-cart text-blue-500 mr-3"></i>
+            Your Order
+          </h2>
+
+          <!-- Cart Items Container -->
+          <div id="cart-items-container">
+            <div class="text-center py-8">
+              <i class="fas fa-shopping-cart text-4xl text-gray-300 mb-4"></i>
+              <p class="text-gray-500">Loading cart items...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Details Form -->
+        <div class="bg-white rounded-3xl shadow-xl p-8">
+          <h2 class="text-3xl font-bold text-gray-800 mb-6">
+            <i class="fas fa-user text-green-500 mr-3"></i>
+            Delivery Details
+          </h2>
+
+          <form id="checkout-form" method="POST">
+            {% csrf_token %}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label
+                  for="full_name"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Full Name *</label
+                >
+                <input
+                  type="text"
+                  id="full_name"
+                  name="full_name"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="phone"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Phone Number *</label
+                >
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                />
+              </div>
+
+              <div class="md:col-span-2">
+                <label
+                  for="email"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Email Address</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                />
+              </div>
+
+              <div class="md:col-span-2">
+                <label
+                  for="address"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Delivery Address *</label
+                >
+                <textarea
+                  id="address"
+                  name="address"
+                  rows="3"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                ></textarea>
+              </div>
+
+              <div>
+                <label
+                  for="city"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >City *</label
+                >
+                <input
+                  type="text"
+                  id="city"
+                  name="city"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="pincode"
+                  class="block text-sm font-semibold text-gray-700 mb-2"
+                  >Pincode *</label
+                >
+                <input
+                  type="text"
+                  id="pincode"
+                  name="pincode"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                />
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <label
+                for="special_instructions"
+                class="block text-sm font-semibold text-gray-700 mb-2"
+                >Special Instructions</label
+              >
+              <textarea
+                id="special_instructions"
+                name="special_instructions"
+                rows="3"
+                class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                placeholder="Any special requests or instructions..."
+              ></textarea>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Order Summary Sidebar -->
+      <div class="lg:col-span-1">
+        <div class="bg-white rounded-3xl shadow-xl p-8 sticky top-8">
+          <h3 class="text-2xl font-bold text-gray-800 mb-6">
+            <i class="fas fa-receipt text-purple-500 mr-3"></i>
+            Order Summary
+          </h3>
+
+          <div id="order-summary">
+            <div class="text-center py-4">
+              <i class="fas fa-spinner fa-spin text-2xl text-gray-300"></i>
+              <p class="text-gray-500 mt-2">Calculating...</p>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="border-t border-gray-200 pt-6 mt-6">
+            <h4 class="text-lg font-semibold text-gray-800 mb-4">
+              Payment Method
+            </h4>
+            <div class="space-y-3">
+              <label
+                class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer"
+              >
+                <input
+                  type="radio"
+                  name="payment_method"
+                  value="cod"
+                  class="text-blue-500"
+                  checked
+                />
+                <i class="fas fa-money-bill-wave text-green-500 ml-3 mr-3"></i>
+                <span class="font-medium">Cash on Delivery</span>
+              </label>
+
+              <label
+                class="flex items-center p-3 border border-gray-200 rounded-xl hover:bg-gray-50 cursor-pointer opacity-50"
+              >
+                <input
+                  type="radio"
+                  name="payment_method"
+                  value="online"
+                  class="text-blue-500"
+                  disabled
+                />
+                <i class="fas fa-credit-card text-blue-500 ml-3 mr-3"></i>
+                <span class="font-medium">Online Payment (Coming Soon)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Place Order Button -->
+          <button
+            id="place-order-btn"
+            type="submit"
+            form="checkout-form"
+            class="w-full bg-gradient-to-r from-green-500 to-emerald-500 text-white font-bold py-4 px-6 rounded-xl hover:from-green-600 hover:to-emerald-600 transition-all duration-300 transform hover:scale-105 shadow-lg mt-6 disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled
+          >
+            <i class="fas fa-check-circle mr-2"></i>
+            Place Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+      const menuItems = {{ menu_Items|safe }};
+      const DELIVERY_CHARGE = 50;
+
+      // Get cart from localStorage
+      function getCart() {
+          const cart = localStorage.getItem('cart');
+          return cart ? JSON.parse(cart) : [];
+      }
+
+      // Find menu item by name
+      function findMenuItemByName(name) {
+          return menuItems.find(item => item.name === name);
+      }
+
+      // Update quantity in localStorage
+      function updateCartQuantity(itemName, newQuantity) {
+          let cart = getCart();
+          const itemIndex = cart.findIndex(item => item.name === itemName);
+
+          if (itemIndex > -1) {
+              if (newQuantity <= 0) {
+                  cart.splice(itemIndex, 1);
+              } else {
+                  cart[itemIndex].quantity = newQuantity;
+              }
+              localStorage.setItem('cart', JSON.stringify(cart));
+          }
+          renderCartItems();
+      }
+
+      // Remove item from cart
+      function removeFromCart(itemName) {
+          let cart = getCart();
+          cart = cart.filter(item => item.name !== itemName);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          renderCartItems();
+      }
+
+      // Render cart items
+      function renderCartItems() {
+          const cart = getCart();
+          const container = document.getElementById('cart-items-container');
+
+          if (cart.length === 0) {
+              container.innerHTML = `
+                  <div class="text-center py-8">
+                      <i class="fas fa-shopping-cart text-4xl text-gray-300 mb-4"></i>
+                      <p class="text-gray-500 mb-4">Your cart is empty</p>
+                      <a href="/menu" class="bg-blue-500 text-white px-6 py-2 rounded-full hover:bg-blue-600 transition-colors">
+                          Browse Menu
+                      </a>
+                  </div>
+              `;
+              updateOrderSummary([], 0);
+              document.getElementById('place-order-btn').disabled = true;
+              return;
+          }
+
+          let html = '';
+          let validItems = [];
+
+          cart.forEach(cartItem => {
+              const menuItem = findMenuItemByName(cartItem.name);
+
+              if (menuItem) {
+                  validItems.push({
+                      ...cartItem,
+                      price: menuItem.price,
+                      image: menuItem.image
+                  });
+
+                  html += `
+                      <div class="flex items-center p-4 border-b border-gray-200 last:border-b-0 flex-wrap">
+                          <img src="/media/${menuItem.image}" alt="${cartItem.name}"
+                               class="w-16 h-16 object-cover rounded-xl mr-4">
+
+                          <div class="flex-grow">
+                              <h4 class="font-semibold text-gray-800">${cartItem.name}</h4>
+                              <p class="text-green-600 font-bold">₹${menuItem.price}</p>
+                          </div>
+
+                          <div class="flex items-center space-x-3">
+                              <button onclick="updateCartQuantity('${cartItem.name}', ${cartItem.quantity - 1})"
+                                      class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300 transition-colors">
+                                  <i class="fas fa-minus text-sm"></i>
+                              </button>
+
+                              <span class="font-semibold text-lg min-w-[2rem] text-center">${cartItem.quantity}</span>
+
+                              <button onclick="updateCartQuantity('${cartItem.name}', ${cartItem.quantity + 1})"
+                                      class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300 transition-colors">
+                                  <i class="fas fa-plus text-sm"></i>
+                              </button>
+
+                              <button onclick="removeFromCart('${cartItem.name}')"
+                                      class="w-8 h-8 bg-red-100 text-red-500 rounded-full flex items-center justify-center hover:bg-red-200 transition-colors ml-2">
+                                  <i class="fas fa-trash text-sm"></i>
+                              </button>
+                          </div>
+
+                          <div class="ml-4 text-right">
+                              <p class="font-bold text-gray-800">₹${(menuItem.price * cartItem.quantity).toFixed(2)}</p>
+                          </div>
+                      </div>
+                  `;
+              }
+          });
+
+          container.innerHTML = html;
+
+          // Calculate total
+          const subtotal = validItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+          updateOrderSummary(validItems, subtotal);
+
+          // Enable place order button if cart has items
+          document.getElementById('place-order-btn').disabled = validItems.length === 0;
+      }
+
+      // Update order summary
+      function updateOrderSummary(items, subtotal) {
+          const total = subtotal + DELIVERY_CHARGE;
+          const summaryContainer = document.getElementById('order-summary');
+
+          if (items.length === 0) {
+              summaryContainer.innerHTML = `
+                  <div class="text-center py-4">
+                      <p class="text-gray-500">No items in cart</p>
+                  </div>
+              `;
+              return;
+          }
+
+          let itemsHtml = items.map(item => `
+              <div class="flex justify-between py-2">
+                  <span class="text-gray-600">${item.name} × ${item.quantity}</span>
+                  <span class="font-semibold">₹${(item.price * item.quantity).toFixed(2)}</span>
+              </div>
+          `).join('');
+
+          summaryContainer.innerHTML = `
+              <div class="space-y-2">
+                  ${itemsHtml}
+
+                  <div class="border-t border-gray-200 pt-4 mt-4">
+                      <div class="flex justify-between py-2">
+                          <span class="text-gray-600">Subtotal</span>
+                          <span class="font-semibold">₹${subtotal.toFixed(2)}</span>
+                      </div>
+
+                      <div class="flex justify-between py-2">
+                          <span class="text-gray-600">Delivery Charge</span>
+                          <span class="font-semibold">₹${DELIVERY_CHARGE.toFixed(2)}</span>
+                      </div>
+
+                      <div class="border-t border-gray-200 pt-2 mt-2">
+                          <div class="flex justify-between py-2">
+                              <span class="text-lg font-bold text-gray-800">Total</span>
+                              <span class="text-xl font-bold text-green-600">₹${total.toFixed(2)}</span>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          `;
+      }
+
+      // Form submission
+      document.getElementById('checkout-form').addEventListener('submit', function(e) {
+          e.preventDefault();
+
+          const cart = getCart();
+          if (cart.length === 0) {
+             Swal.fire({
+    title: '🛒 Empty Cart',
+    text: 'Your cart is empty!',
+    icon: 'warning',
+    confirmButtonText: 'OK'
+  });
+
+              return;
+          }
+
+          // Prepare order data
+          const formData = new FormData(this);
+          const orderItems = [];
+
+          cart.forEach(cartItem => {
+              const menuItem = findMenuItemByName(cartItem.name);
+              if (menuItem) {
+                  orderItems.push({
+                      name: cartItem.name,
+                      quantity: cartItem.quantity,
+                      price: menuItem.price
+                  });
+              }
+          });
+
+          // Add order items to form data
+          formData.append('order_items', JSON.stringify(orderItems));
+          formData.append('delivery_charge', DELIVERY_CHARGE);
+
+          // Calculate total
+          const subtotal = orderItems.reduce((total, item) => total + (item.price * item.quantity), 0);
+          formData.append('subtotal', subtotal);
+          formData.append('total_amount', subtotal + DELIVERY_CHARGE);
+
+          // Submit form
+          const button = document.getElementById('place-order-btn');
+          button.disabled = true;
+          button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing...';
+
+          // Send to Django backend
+          fetch(window.location.href, {
+              method: 'POST',
+              body: formData,
+              headers: {
+                  'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+              }
+          })
+          .then(response => response.json())
+          .then(data => {
+              if (data.success) {
+                Swal.fire({
+      title: '🎉 Success!',
+      text: 'Order placed successfully! ThankYou For ordering',
+      icon: 'success',
+      confirmButtonText: 'OK'
+    });
+      localStorage.removeItem('cart');
+    setTimeout(()=>{
+      window.location.href = '/';
+    }, 2000);
+              } else {
+                Swal.fire({
+      title: ' Error',
+      text: 'Error placing order!',
+      icon: 'error',
+      confirmButtonText: 'Retry'
+    });
+                  button.disabled = false;
+                  button.innerHTML = '<i class="fas fa-cross-circle mr-2"></i>Place Order';
+              }
+          })
+          .catch(error => {
+            Swal.fire({
+      title: ' Error',
+      text: 'Error',
+      icon: 'error',
+      confirmButtonText: 'Retry'
+    });
+              button.disabled = false;
+              button.innerHTML = '<i class="fas fa-cross-circle mr-2"></i>Place Order';
+          });
+      });
+
+      // Initial render
+      renderCartItems();
+</script>
+{% endblock content %}

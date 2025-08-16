@@ -1,0 +1,462 @@
+{% extends "index.html" %} {% load static %} {% block content %}
+<!-- Contact Hero Section -->
+<section class="gradient-bg text-white py-20 px-4">
+  <div class="container mx-auto text-center">
+    <h1 class="text-5xl font-bold mb-6">Contact Us</h1>
+    <p class="text-xl mb-8 max-w-3xl mx-auto opacity-90">
+      We'd love to hear from you! Get in touch with us for any questions,
+      feedback, or support. Our team is here to help you 24/7.
+    </p>
+    <div class="w-32 h-1 bg-yellow-400 mx-auto rounded-full"></div>
+  </div>
+</section>
+
+<!-- Contact Info Section -->
+<section class="py-16 px-4 bg-white">
+  <div class="container mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-gray-800 mb-4">
+        <i class="fas fa-address-book text-blue-500 mr-3"></i>
+        Get In Touch
+      </h2>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-blue-400 to-purple-500 mx-auto rounded-full"
+      ></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+      <!-- Phone -->
+      <div class="text-center group">
+        <div
+          class="w-20 h-20 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300"
+        >
+          <i class="fas fa-phone text-2xl text-white"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Call Us</h3>
+        <p class="text-gray-600 mb-2">24/7 Customer Support</p>
+        <p class="text-green-600 font-semibold">+91 98765 43210</p>
+        <p class="text-green-600 font-semibold">+91 87654 32109</p>
+      </div>
+
+      <!-- Email -->
+      <div class="text-center group">
+        <div
+          class="w-20 h-20 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300"
+        >
+          <i class="fas fa-envelope text-2xl text-white"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Email Us</h3>
+        <p class="text-gray-600 mb-2">Quick Response Guaranteed</p>
+        <p class="text-blue-600 font-semibold">info@kitchenkrew.com</p>
+        <p class="text-blue-600 font-semibold">support@kitchenkrew.com</p>
+      </div>
+
+      <!-- Address -->
+      <div class="text-center group">
+        <div
+          class="w-20 h-20 bg-gradient-to-r from-orange-400 to-red-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300"
+        >
+          <i class="fas fa-map-marker-alt text-2xl text-white"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Visit Us</h3>
+        <p class="text-gray-600 mb-2">Our Main Office</p>
+        <p class="text-orange-600 font-semibold">123 Food Street</p>
+        <p class="text-orange-600 font-semibold">Bhubaneswar, Odisha</p>
+      </div>
+
+      <!-- Working Hours -->
+      <div class="text-center group">
+        <div
+          class="w-20 h-20 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300"
+        >
+          <i class="fas fa-clock text-2xl text-white"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">Working Hours</h3>
+        <p class="text-gray-600 mb-2">We're Always Open</p>
+        <p class="text-purple-600 font-semibold">24/7 Service</p>
+        <p class="text-purple-600 font-semibold">365 Days a Year</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form & Map Section -->
+<section class="py-16 px-4 bg-gray-50">
+  <div class="container mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <!-- Contact Form -->
+      <div class="bg-white p-8 rounded-3xl shadow-xl">
+        <div class="mb-8">
+          <h3 class="text-3xl font-bold text-gray-800 mb-4">
+            <i class="fas fa-paper-plane text-indigo-500 mr-3"></i>
+            Send us a Message
+          </h3>
+          <p class="text-gray-600">
+            Fill out the form below and we'll get back to you as soon as
+            possible.
+          </p>
+        </div>
+
+        <form id="contactForm" class="space-y-6">
+          {% csrf_token %}
+          <!-- Full Name -->
+          <div>
+            <label
+              for="full_name"
+              class="block text-sm font-semibold text-gray-700 mb-2"
+              >Full Name *</label
+            >
+            <input
+              type="text"
+              id="full_name"
+              name="full_name"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
+            />
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label
+              for="email"
+              class="block text-sm font-semibold text-gray-700 mb-2"
+              >Email Address *</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
+            />
+          </div>
+
+          <!-- Phone -->
+          <div>
+            <label
+              for="phone"
+              class="block text-sm font-semibold text-gray-700 mb-2"
+              >Phone Number</label
+            >
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
+            />
+          </div>
+
+          <!-- Subject -->
+          <div>
+            <label
+              for="subject"
+              class="block text-sm font-semibold text-gray-700 mb-2"
+              >Subject *</label
+            >
+            <select
+              id="subject"
+              name="subject"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
+            >
+              <option value="" disabled>Select a subject</option>
+              <option value="general">General Inquiry</option>
+              <option value="order">Order Support</option>
+              <option value="complaint">Complaint</option>
+              <option value="feedback">Feedback</option>
+              <option value="partnership">Partnership</option>
+            </select>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label
+              for="message"
+              class="block text-sm font-semibold text-gray-700 mb-2"
+              >Message *</label
+            >
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-300"
+            ></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            class="w-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold py-3 px-6 rounded-xl hover:from-indigo-600 hover:to-purple-600 transition-all duration-300 transform hover:scale-105 shadow-lg"
+          >
+            <i class="fas fa-paper-plane mr-2"></i>
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Map & Additional Info -->
+      <div class="space-y-8">
+        <!-- Map -->
+        <div class="bg-white p-6 rounded-3xl shadow-xl">
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">
+            <i class="fas fa-map text-red-500 mr-3"></i>
+            Find Us Here
+          </h3>
+          <div
+            class="bg-gray-200 rounded-2xl h-64 flex items-center justify-center"
+          >
+            <div class="text-center">
+              <i class="fas fa-map-marker-alt text-4xl text-gray-400 mb-4"></i>
+              <p class="text-gray-600 font-semibold">Interactive Map</p>
+              <p class="text-sm text-gray-500">123 Food Street, Bhubaneswar</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Contact -->
+        <div
+          class="bg-gradient-to-br from-orange-500 to-red-500 text-white p-6 rounded-3xl shadow-xl"
+        >
+          <h3 class="text-2xl font-bold mb-4">
+            <i class="fas fa-bolt mr-3"></i>
+            Quick Contact
+          </h3>
+          <p class="mb-4 opacity-90">Need immediate assistance? Call us now!</p>
+          <div class="space-y-3">
+            <div class="flex items-center">
+              <i class="fas fa-phone-alt mr-3"></i>
+              <span class="font-semibold">+91 98765 43210</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-envelope mr-3"></i>
+              <span class="font-semibold">support@kitchenkrew.com</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-clock mr-3"></i>
+              <span class="font-semibold">24/7 Available</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <div class="bg-white p-6 rounded-3xl shadow-xl">
+          <h3 class="text-2xl font-bold text-gray-800 mb-4">
+            <i class="fas fa-share-alt text-pink-500 mr-3"></i>
+            Follow Us
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Stay connected with us on social media
+          </p>
+          <div class="flex space-x-4">
+            <a
+              href="#"
+              class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300"
+            >
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a
+              href="#"
+              class="w-12 h-12 bg-pink-500 text-white rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300"
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a
+              href="#"
+              class="w-12 h-12 bg-blue-400 text-white rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300"
+            >
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a
+              href="#"
+              class="w-12 h-12 bg-red-600 text-white rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300"
+            >
+              <i class="fab fa-youtube"></i>
+            </a>
+            <a
+              href="#"
+              class="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center hover:scale-110 transition-transform duration-300"
+            >
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-16 px-4 bg-white">
+  <div class="container mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-gray-800 mb-4">
+        <i class="fas fa-question-circle text-yellow-500 mr-3"></i>
+        Frequently Asked Questions
+      </h2>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 mx-auto rounded-full"
+      ></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto space-y-6">
+      <!-- FAQ Item 1 -->
+      <div
+        class="bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-all duration-300"
+      >
+        <div class="flex items-start space-x-4">
+          <div
+            class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+          >
+            <span class="text-sm font-bold">Q</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">
+              What are your delivery hours?
+            </h3>
+            <p class="text-gray-600">
+              We deliver 24/7, 365 days a year. Our team is always ready to
+              serve you delicious food whenever you crave it.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 2 -->
+      <div
+        class="bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-all duration-300"
+      >
+        <div class="flex items-start space-x-4">
+          <div
+            class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+          >
+            <span class="text-sm font-bold">Q</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">
+              How long does delivery take?
+            </h3>
+            <p class="text-gray-600">
+              Typical delivery time is 30-45 minutes. We'll provide you with
+              real-time tracking once your order is confirmed.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 3 -->
+      <div
+        class="bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-all duration-300"
+      >
+        <div class="flex items-start space-x-4">
+          <div
+            class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+          >
+            <span class="text-sm font-bold">Q</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">
+              Do you accept online payments?
+            </h3>
+            <p class="text-gray-600">
+              Yes! We accept all major credit/debit cards, UPI, net banking, and
+              digital wallets. Cash on delivery is also available.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Item 4 -->
+      <div
+        class="bg-gray-50 rounded-2xl p-6 hover:shadow-lg transition-all duration-300"
+      >
+        <div class="flex items-start space-x-4">
+          <div
+            class="w-8 h-8 bg-purple-500 text-white rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+          >
+            <span class="text-sm font-bold">Q</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">
+              What if I'm not satisfied with my order?
+            </h3>
+            <p class="text-gray-600">
+              Customer satisfaction is our priority. If you're not happy with
+              your order, contact us immediately and we'll make it right.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="gradient-bg text-white py-16 px-4">
+  <div class="container mx-auto text-center">
+    <h2 class="text-4xl font-bold mb-6">Still Have Questions?</h2>
+    <p class="text-xl mb-8 max-w-2xl mx-auto opacity-90">
+      Don't hesitate to reach out! Our friendly customer support team is always
+      here to help you.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a
+        href="#"
+        class="bg-green-500 hover:bg-green-400 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg"
+      >
+        <i class="fas fa-phone mr-2"></i>Call Now
+      </a>
+      <a
+        href="#"
+        class="border-2 border-white text-white hover:bg-white hover:text-gray-900 font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105"
+      >
+        <i class="fas fa-envelope mr-2"></i>Email Us
+      </a>
+    </div>
+  </div>
+</section>
+<script>
+  document
+    .getElementById("contactForm")
+    .addEventListener("submit", function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      fetch(window.location.href, {
+        method: "POST",
+        body: formData,
+        headers: {
+          "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]")
+            .value,
+        },
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            Swal.fire({
+              title: "🎉 Success!",
+              text: "Your message sent successfully!",
+              icon: "success",
+              confirmButtonText: "OK",
+            });
+            setTimeout(() => {
+              window.location.href = "/";
+            }, 2000);
+          } else {
+            Swal.fire({
+              title: "Error",
+              text: "Error sending message!",
+              icon: "error",
+              confirmButtonText: "Retry",
+            });
+          }
+        })
+        .catch((error) => {
+          Swal.fire({
+            title: " Error",
+            text: "Error Some Error occured!",
+            icon: "error",
+            confirmButtonText: "Retry",
+          });
+        });
+    });
+</script>
+{% endblock content %}

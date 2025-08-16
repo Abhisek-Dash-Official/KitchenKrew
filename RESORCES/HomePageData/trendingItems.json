@@ -1,0 +1,92 @@
+[
+    {
+        "name": "Paneer Butter Masala",
+        "image": "menu_images/paneer_butter_masala.jpg",
+        "description": "Soft paneer cubes in rich buttery tomato gravy.",
+        "price": 250.00,
+        "rate": 4.8,
+        "reviews": 150,
+        "stock": 20
+    },
+    {
+        "name": "Masala Dosa",
+        "image": "menu_images/masala_dosa.jpg",
+        "description": "Crispy rice crepe stuffed with spicy potato filling.",
+        "price": 120.00,
+        "rate": 4.7,
+        "reviews": 180,
+        "stock": 25
+    },
+    {
+        "name": "Rogan Josh",
+        "image": "menu_images/rogan_josh.jpg",
+        "description": "Slow-cooked lamb curry with aromatic spices.",
+        "price": 320.00,
+        "rate": 4.6,
+        "reviews": 140,
+        "stock": 15
+    },
+    {
+        "name": "Malai Kofta",
+        "image": "menu_images/malai_kofta.jpg",
+        "description": "Deep-fried paneer & vegetable balls in creamy sauce.",
+        "price": 280.00,
+        "rate": 4.5,
+        "reviews": 120,
+        "stock": 18
+    },
+    {
+        "name": "Vegetable Biryani",
+        "image": "menu_images/vegetable_biryani.jpg",
+        "description": "Fragrant basmati rice with fresh vegetables and spices.",
+        "price": 200.00,
+        "rate": 4.7,
+        "reviews": 160,
+        "stock": 30
+    },
+    {
+        "name": "Palak Paneer",
+        "image": "menu_images/palak_paneer.jpg",
+        "description": "Paneer cubes in spiced spinach gravy.",
+        "price": 240.00,
+        "rate": 4.6,
+        "reviews": 110,
+        "stock": 22
+    },
+    {
+        "name": "Vada Pav",
+        "image": "menu_images/vada_pav.jpg",
+        "description": "Spicy potato fritter in a bun with chutney.",
+        "price": 50.00,
+        "rate": 4.4,
+        "reviews": 200,
+        "stock": 40
+    },
+    {
+        "name": "Jalebi",
+        "image": "menu_images/jalebi.jpg",
+        "description": "Crispy, syrupy dessert spirals.",
+        "price": 80.00,
+        "rate": 4.9,
+        "reviews": 130,
+        "stock": 25
+    },
+    {
+        "name": "Rasmalai",
+        "image": "menu_images/rasmalai.jpg",
+        "description": "Soft cheese balls in sweetened thickened milk.",
+        "price": 150.00,
+        "rate": 4.8,
+        "reviews": 120,
+        "stock": 20
+    },
+    {
+        "name": "Thali",
+        "image": "menu_images/thali.jpg",
+        "description": "A complete platter with multiple curries, rice, and sides.",
+        "price": 350.00,
+        "rate": 4.7,
+        "reviews": 140,
+        "stock": 15
+    }
+]

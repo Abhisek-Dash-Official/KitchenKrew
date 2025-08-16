@@ -1,0 +1,127 @@
+{% extends "index.html" %} {% block content %}
+
+<!-- Main Content -->
+<main class="container mx-auto px-4 py-12">
+  <section class="mb-16">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-bold text-gray-800 mb-4">
+        <i class="fas fa-utensils text-orange-500 mr-3"></i>
+        Menu Items
+      </h2>
+      <div
+        class="w-24 h-1 bg-gradient-to-r from-orange-400 to-pink-500 mx-auto rounded-full"
+      ></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for item in menu %}
+      <div
+        class="bg-white rounded-3xl shadow-xl overflow-hidden card-hover border border-gray-100"
+      >
+        <div class="relative">
+          <img
+            src="{{ item.image.url }}"
+            alt="{{ item.name }}"
+            class="w-full h-56 object-cover"
+          />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-semibold text-gray-800 mb-2">
+            {{ item.name }}
+          </h3>
+          <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+            {{ item.description }}
+          </p>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-1">
+              {% for i in "12345" %} {% if forloop.counter <= item.rate %}
+              <i class="fas fa-star rating-star text-sm"></i>
+              {% else %}
+              <i class="far fa-star text-gray-300 text-sm"></i>
+              {% endif %} {% endfor %}
+              <span class="text-gray-600 text-sm ml-2"
+                >({{ item.reviews }} reviews)</span
+              >
+            </div>
+            <span class="text-2xl font-bold text-green-600"
+              >₹{{ item.price }}</span
+            >
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-gray-500">
+              <i class="fas fa-box mr-1"></i>Stock: {{ item.stock }}
+            </span>
+            <button
+              class="add-to-cart-btn bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-2 rounded-full hover:from-orange-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-105 text-sm font-semibold"
+              data-item-name="{{ item.name }}"
+            >
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Get cart from localStorage or initialize empty array
+    function getCart() {
+      const cart = localStorage.getItem("cart");
+      return cart ? JSON.parse(cart) : [];
+    }
+
+    // Save cart to localStorage
+    function saveCart(cart) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    // Add item to cart function
+    function addToCart(name) {
+      let cart = getCart();
+
+      // Check if item already exists in cart
+      const existingItemIndex = cart.findIndex((item) => item.name === name);
+
+      if (existingItemIndex > -1) {
+        // Item exists, increase quantity
+        cart[existingItemIndex].quantity += 1;
+      } else {
+        // New item, add to cart with quantity 1
+        cart.push({
+          name: name,
+          quantity: 1,
+        });
+      }
+
+      saveCart(cart);
+    }
+
+    // Add to cart button functionality
+    const addToCartButtons = document.querySelectorAll(".add-to-cart-btn");
+    addToCartButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        const itemName = this.getAttribute("data-item-name");
+
+        // Add item to Cart
+        addToCart(itemName);
+
+        // Button animation
+        const originalText = this.textContent;
+        const originalClasses = this.className;
+
+        this.textContent = "Added!";
+        this.className =
+          "add-to-cart-btn bg-green-500 text-white px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 text-sm font-semibold";
+
+        setTimeout(() => {
+          this.textContent = originalText;
+          this.className = originalClasses;
+        }, 1500);
+      });
+    });
+  });
+</script>
+{% endblock content %}
